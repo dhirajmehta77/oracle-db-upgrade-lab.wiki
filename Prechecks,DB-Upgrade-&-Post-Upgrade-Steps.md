@@ -1,0 +1,156 @@
+#  Oracle Database Upgrade – Complete Overview
+
+`Upgrading from Oracle Database 12c to Oracle Database 19c`
+
+* An Oracle upgrade means moving your existing database to a higher Oracle version while keeping the same datafiles. The ORACLE_HOME changes, but the database files remain the same.
+
+# Upgradation can we done via various way :- 
+
+* AutoUpgrade Tool (Recommended for 19c and Above)
+  * Pre-checks automatically (Fully automated)
+  * Supports multiple databases
+  * Fixes issues
+  * Upgrades database
+  * Handles restart
+  * Handles timezone upgrade
+  * Creates restore point
+  * Can run in analyze mode first
+  * Performs prechecks + upgrade + postupgrade automatically
+Oracle strongly recommends this for modern upgrades.
+
+* DBUA (Database Upgrade Assistant)
+  * GUI-based tool
+  * Easier for beginners
+  * Automatically performs many checks
+
+# An upgrade has three main phases :-   
+
+1. Pre-Upgrade Phase (Precheck Phase) – Most Important   
+2. Database Upgrade Phase
+3. Post-Upgrade Phase
+
+
+# I'm going to upgrade:-----
+
+* Source DB (12cR1 / 12.2) → zoho
+* 12c ORACLE_HOME → /u02/app/oracle/product/12.2.0/dbhome_1
+* Target Version (19c) → corex
+* 19c ORACLE_HOME → /u01/app/oracle/product/19.0.0/dbhome_1
+
+<img width="758" height="502" alt="image" src="https://github.com/user-attachments/assets/4e168645-1c98-4ff2-957f-c30dccdbca2d" />
+
+
+> I will use AutoUpgrade (recommended by Oracle).
+> > `Oracle Database 19c AutoUpgrade utility`
+
+
+# 1. Precheck Phase :------
+
+* validate how mant DB is there 
+* Stop all databases except the one that needs to be upgraded
+* Verify Current Database Version
+* Validate Invalid Objects
+* Purge Recyclebin
+* Archive log must be ENABLED
+* Confirm Source and Target Oracle Homes
+* Verify Operating System Compatibility
+* Create Upgrade Log Directory
+* Flashback and FRA Validation (For GRP Creation)
+
+## Step :- 1
+
+* validate how mant DB is there
+* we are going to upgrade `corex` DB 
+<img width="835" height="63" alt="image" src="https://github.com/user-attachments/assets/c6c7e702-75ad-4076-9e16-34973c663880" />
+
+
+* Stop all databases except the one that needs to be upgraded
+* we can stop it by `srvctl stop database -d <dbname>`
+
+## Step :- 2
+* Verify Current Database Version (12C)
+
+<img width="920" height="196" alt="image" src="https://github.com/user-attachments/assets/c8c59f6c-a59c-4bd7-95e4-490bdcf7eb8b" />
+
+## Step :- 3
+* Check for AutoUpgrade Tool (if not present, we need to download)
+
+<img width="849" height="49" alt="image" src="https://github.com/user-attachments/assets/b2876c9d-9606-4a9b-a9f0-07bc0eb62149" />
+
+## Step :- 4
+* we will create a table before upgradation and will check after upgradation is it exist or not 
+<img width="507" height="43" alt="image" src="https://github.com/user-attachments/assets/3b76eed1-fd76-480a-a462-862eae9a9469" />
+<img width="1182" height="193" alt="image" src="https://github.com/user-attachments/assets/b29a8122-3b64-4e69-a4a3-0f495cbba3e1" />
+<img width="578" height="110" alt="image" src="https://github.com/user-attachments/assets/b3435b48-1ed3-499c-a7bf-a8648ad30074" />
+
+## Step :- 5 
+* Recompile
+* Validate Invalid Objects
+<img width="597" height="609" alt="image" src="https://github.com/user-attachments/assets/9cad3df9-e4ac-4886-8fd6-82b4ab0c2d47" />
+<img width="623" height="623" alt="image" src="https://github.com/user-attachments/assets/56b2c04e-8d73-442e-9951-1557c14485f6" />
+
+* Invalid objects owned by SYS or SYSTEM should not be present. If any are found, they must be investigated and resolved prior to the database upgrade
+
+
+## Step:- 6
+* we have to purge the Recyclebin coz if any object available in the recyclebin then during the upgradation it will fail 
+* Run twice (oracle recommended)
+<img width="506" height="150" alt="image" src="https://github.com/user-attachments/assets/ff51f111-a18f-4ca7-86dc-a4f466568d37" />
+<img width="549" height="103" alt="image" src="https://github.com/user-attachments/assets/ae30a49a-2c95-4a29-b5aa-3ff2931210ff" />
+
+## Step :- 7
+* Archive log must be ENABLED
+<img width="662" height="138" alt="image" src="https://github.com/user-attachments/assets/00adf5eb-76b2-4754-97f6-d0e4d99808bb" />
+
+## Step :- 8
+* Now we will check the datafiles of DB 
+<img width="938" height="125" alt="image" src="https://github.com/user-attachments/assets/192eb4c8-bd3b-4724-971b-338b92f63be5" />
+
+* file system to file system 
+
+## Step :- 9
+* To upgrade to 19c, the minimum required OS version is 7.7 or higher
+<img width="556" height="400" alt="image" src="https://github.com/user-attachments/assets/2274656a-26d1-47de-8e82-44c3d6d7f7ab" />
+
+## Step :- 10 
+* Now we will create a directory where all the upgradation logs will be kept 
+<img width="729" height="115" alt="image" src="https://github.com/user-attachments/assets/61a9c109-040e-47d2-b293-7e6765d1291d" />
+
+## Step :- 11 
+* Before running script this server must be intact java version (minimum 1.8)
+<img width="698" height="89" alt="image" src="https://github.com/user-attachments/assets/c02f7d5b-d01f-432b-ad3e-a7cfb44b6144" />
+
+## Step :- 12
+* We should required a configuration file `sample_config.cfg` 
+<img width="1204" height="65" alt="image" src="https://github.com/user-attachments/assets/9a6e56f9-f19b-4084-a6e5-724fdfe610c5" />
+<img width="788" height="62" alt="image" src="https://github.com/user-attachments/assets/08e6c559-5342-4913-a420-583c22beaa58" />
+
+* we can change the name with the db name for our Convenience
+<img width="847" height="26" alt="image" src="https://github.com/user-attachments/assets/8250bd59-68d4-4e70-8b80-b662dc9ac84c" />
+
+## Step :- 13 
+* Edit the sample config file 
+<img width="644" height="26" alt="image" src="https://github.com/user-attachments/assets/58150184-e975-4e10-afb4-7ce533894d8c" />
+<img width="679" height="649" alt="image" src="https://github.com/user-attachments/assets/aab0e18d-5021-489f-9de7-645ec3281a4f" />
+
+## Step :- 14
+* Make sure database should be up and running, then run the analyze mode from upgrade_to_19c directory location
+## **ANALYZE MODE**
+<img width="1305" height="292" alt="image" src="https://github.com/user-attachments/assets/1620dc10-be7a-4e9b-92fb-243ebafc3c2b" />
+
+* if any error happen it will show here....
+<img width="730" height="364" alt="image" src="https://github.com/user-attachments/assets/a466af29-5e83-4ab3-82d7-78800e5344b0" />
+
+## **FIXUPS MODE(Optional but Recommended)**
+<img width="1303" height="258" alt="image" src="https://github.com/user-attachments/assets/4a4f7eb6-c2ec-4df6-b4ca-7bc806663087" />
+<img width="950" height="126" alt="image" src="https://github.com/user-attachments/assets/f8d12539-b2fa-4d74-8c39-9bb2ee8a2f1f" />
+<img width="890" height="164" alt="image" src="https://github.com/user-attachments/assets/79960aec-aebd-4476-a525-0a0da09458ed" />
+
+## **DEPLOY (Actual Upgrade)**
+
+
+
+
+
+
+            
