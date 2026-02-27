@@ -131,7 +131,8 @@ Oracle strongly recommends this for modern upgrades.
 ## Step :- 13 
 * Edit the sample config file 
 <img width="644" height="26" alt="image" src="https://github.com/user-attachments/assets/58150184-e975-4e10-afb4-7ce533894d8c" />
-<img width="679" height="649" alt="image" src="https://github.com/user-attachments/assets/aab0e18d-5021-489f-9de7-645ec3281a4f" />
+<img width="576" height="639" alt="image" src="https://github.com/user-attachments/assets/573959ad-5825-411f-be90-3d879c9485b5" />
+
 
 ## Step :- 14
 * Make sure database should be up and running, then run the analyze mode from upgrade_to_19c directory location
@@ -147,8 +148,37 @@ Oracle strongly recommends this for modern upgrades.
 <img width="890" height="164" alt="image" src="https://github.com/user-attachments/assets/79960aec-aebd-4476-a525-0a0da09458ed" />
 
 ## **DEPLOY (Actual Upgrade)**
+<img width="705" height="274" alt="image" src="https://github.com/user-attachments/assets/4fd50123-724b-4eaf-a102-2b56e55373d7" />
+<img width="1320" height="488" alt="image" src="https://github.com/user-attachments/assets/fee2bd1e-7e02-4b11-ae59-28d6cff56bde" />
+
+## Add Disk 
+<img width="1284" height="143" alt="image" src="https://github.com/user-attachments/assets/5b49d923-d29a-4712-8a70-39a19b3ad898" />
+
+<img width="535" height="61" alt="image" src="https://github.com/user-attachments/assets/bfc503c0-9aff-4e5a-a3eb-da8ca62e66a0" />
+
+<img width="707" height="435" alt="image" src="https://github.com/user-attachments/assets/47d9635f-afda-44ce-b1d3-d76c1bda4b9b" />
+
+<img width="572" height="65" alt="image" src="https://github.com/user-attachments/assets/c78ffd90-0f07-4ea6-8c59-2971f0576efa" />
+
+<img width="557" height="127" alt="image" src="https://github.com/user-attachments/assets/a86d504e-0d95-41e5-8feb-46ab547603b7" />
+
+<img width="1087" height="505" alt="image" src="https://github.com/user-attachments/assets/7fb6d02c-950b-42c8-b117-175e0d07938b" />
+
+<img width="817" height="632" alt="image" src="https://github.com/user-attachments/assets/e3be526b-9f39-4e16-8b45-b681f183fd2c" />
 
 
+<img width="1307" height="277" alt="image" src="https://github.com/user-attachments/assets/030ab3ca-48f8-4c3c-a5fc-05544dbdd646" />
+
+<img width="833" height="155" alt="image" src="https://github.com/user-attachments/assets/365399d9-7057-47af-a289-bfc290094820" />
+
+<img width="1309" height="522" alt="image" src="https://github.com/user-attachments/assets/b58c3e8b-2711-4b1f-8350-a4647d597242" />
+
+<img width="1303" height="371" alt="image" src="https://github.com/user-attachments/assets/bb4513c8-7c8d-4322-8c12-5f33a55cb9be" />
+
+<img width="960" height="199" alt="image" src="https://github.com/user-attachments/assets/6a0323fa-92c4-44a7-97cc-888ab0d05342" />
+
+
+<img width="996" height="116" alt="image" src="https://github.com/user-attachments/assets/05461453-521a-444f-b606-e57e01f6bcc5" />
 
 
 
