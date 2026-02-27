@@ -46,7 +46,7 @@ Oracle strongly recommends this for modern upgrades.
 
 # 1. Precheck Phase :------
 
-* validate how mant DB is there 
+* validate how many DB is there 
 * Stop all databases except the one that needs to be upgraded
 * Verify Current Database Version
 * Validate Invalid Objects
@@ -106,24 +106,30 @@ Oracle strongly recommends this for modern upgrades.
 <img width="662" height="138" alt="image" src="https://github.com/user-attachments/assets/00adf5eb-76b2-4754-97f6-d0e4d99808bb" />
 
 ## Step :- 8
+### Flashback and FRA Validation (For GRP Creation)
+<img width="743" height="112" alt="image" src="https://github.com/user-attachments/assets/f0b12de9-1a3a-4ad7-bd07-43e16d1b2d2a" />
+
+<img width="819" height="101" alt="image" src="https://github.com/user-attachments/assets/9034b266-6978-4c87-ad49-1e4bd1283802" />
+
+## Step :- 9
 ###  Now we will check the datafiles of DB 
 <img width="938" height="125" alt="image" src="https://github.com/user-attachments/assets/192eb4c8-bd3b-4724-971b-338b92f63be5" />
 
 ###  file system to file system 
 
-## Step :- 9
+## Step :- 10
 ###  To upgrade to 19c, the minimum required OS version is 7.7 or higher
 <img width="556" height="400" alt="image" src="https://github.com/user-attachments/assets/2274656a-26d1-47de-8e82-44c3d6d7f7ab" />
 
-## Step :- 10 
+## Step :- 11 
 ###  Now we will create a directory where all the upgradation logs will be kept 
 <img width="729" height="115" alt="image" src="https://github.com/user-attachments/assets/61a9c109-040e-47d2-b293-7e6765d1291d" />
 
-## Step :- 11 
+## Step :- 12
 ###  Before running script this server must be intact java version (minimum 1.8)
 <img width="698" height="89" alt="image" src="https://github.com/user-attachments/assets/c02f7d5b-d01f-432b-ad3e-a7cfb44b6144" />
 
-## Step :- 12
+## Step :- 13
 ###  We should required a configuration file `sample_config.cfg` 
 <img width="1204" height="65" alt="image" src="https://github.com/user-attachments/assets/9a6e56f9-f19b-4084-a6e5-724fdfe610c5" />
 <img width="788" height="62" alt="image" src="https://github.com/user-attachments/assets/08e6c559-5342-4913-a420-583c22beaa58" />
@@ -131,13 +137,13 @@ Oracle strongly recommends this for modern upgrades.
 ###  we can change the name with the db name for our Convenience
 <img width="847" height="26" alt="image" src="https://github.com/user-attachments/assets/8250bd59-68d4-4e70-8b80-b662dc9ac84c" />
 
-## Step :- 13 
+## Step :- 14
 ###  Edit the sample config file 
 <img width="644" height="26" alt="image" src="https://github.com/user-attachments/assets/58150184-e975-4e10-afb4-7ce533894d8c" />
 <img width="576" height="639" alt="image" src="https://github.com/user-attachments/assets/573959ad-5825-411f-be90-3d879c9485b5" />
 
 
-## Step :- 14
+## Step :- 15
 ###  Make sure database should be up and running, then run the analyze mode from upgrade_to_19c directory location
 
 # 2. Database Upgrade Phase
